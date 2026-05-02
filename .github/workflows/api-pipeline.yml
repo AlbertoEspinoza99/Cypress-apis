@@ -1,0 +1,61 @@
+name: API Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      test_tag:
+        description: "Tag de pruebas"
+        required: true
+        default: "@Todo"
+        type: choice
+        options:
+          - "@Todo"
+          - "@ListaReserva"
+          - "@autenticacion"
+
+jobs:
+  cypress-api:
+    name: Cypress API Tests
+    runs-on: ubuntu-latest
+
+    env:
+      CYPRESS_username: ${{ secrets.CYPRESS_username }}
+      CYPRESS_password: ${{ secrets.CYPRESS_password }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run API tests
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            npm run test:api -- --expose grepTags="${{ inputs.test_tag }}",grepFilterSpecs=true,grepOmitFiltered=true
+          else
+            npm run test:api
+          fi
+
+      - name: Upload Cypress reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-api-reports
+          path: |
+            cypress/reports
+            cypress/screenshots
+            cypress/videos
+          if-no-files-found: ignore

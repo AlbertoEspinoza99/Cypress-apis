@@ -1,0 +1,22 @@
+{
+  "name": "practicandoapis1maqueta",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "npm run test:api",
+    "test:api": "cypress run --spec \"cypress/e2e/api/**/*.cy.js\"",
+    "report:clean": "node -e \"const fs=require('fs');['cypress/reports','cypress/screenshots','cypress/videos'].forEach((p)=>fs.rmSync(p,{recursive:true,force:true}))\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cypress/grep": "^6.0.0",
+    "cypress": "^15.14.2",
+    "cypress-mochawesome-reporter": "^4.0.2"
+  }
+}

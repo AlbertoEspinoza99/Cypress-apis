@@ -1,0 +1,14 @@
+node_modules/
+
+cypress.env.json
+.env
+
+cypress/reports/
+cypress/screenshots/
+cypress/videos/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+.DS_Store

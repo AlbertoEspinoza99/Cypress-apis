@@ -1,0 +1,11 @@
+{
+  "firstname": "Rodolfo",
+  "lastname": "QA",
+  "totalprice": 180,
+  "depositpaid": true,
+  "bookingdates": {
+    "checkin": "2026-06-01",
+    "checkout": "2026-06-07"
+  },
+  "additionalneeds": "Breakfast"
+}
